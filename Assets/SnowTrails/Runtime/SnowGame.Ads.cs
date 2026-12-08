@@ -28,7 +28,7 @@ namespace SnowTrails
                 granted|=awarded;
             },()=>{
                 if(store!=requestedStore)return;back.Clear();
-                if(granted)Open("adReward",false);else{Refresh();Message(rewardedAds.Status=="Ready"?"Watch the complete ad to receive 1 life.":rewardedAds.Status);}
+                if(granted){SnowAnalytics.AdReward("life");Open("adReward",false);}else{Refresh();Message(rewardedAds.Status=="Ready"?"Watch the complete ad to receive 1 life.":rewardedAds.Status);}
             },SnowAdPlacement.Life,UseSampleAds);
             if(!opened)Message(rewardedAds.Status);
         }

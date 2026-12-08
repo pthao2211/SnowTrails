@@ -40,6 +40,7 @@ namespace SnowTrails
             var button=modal.Elements.FirstOrDefault(e=>e.sourceName.StartsWith("Button / Repair rescue"));
             if(button){button.GetComponent<Button>().interactable=RescueAvailable;var g=button.GetComponent<CanvasGroup>();if(!g)g=button.gameObject.AddComponent<CanvasGroup>();g.alpha=RescueAvailable?1:.55f;}
         }
+        static bool LogSpend(string item,int coins){SnowAnalytics.Spend(item,coins);return true;}
         public bool PurchaseRescue(out string error)
         {
             error=null;if(!RescueAvailable){error="Repair Ice is not available for this board.";return false;}
@@ -48,7 +49,7 @@ namespace SnowTrails
             return store.Commit(p=>{
                 if(p.checkpoint==null||p.checkpoint.runId!=run||p.checkpoint.won||p.coins<200||!p.unlocked[1]||SnowRules.RepairCandidates(Session.Level,p.checkpoint.board).Count==0)throw new InvalidOperationException("The rescue is no longer available.");
                 p.coins-=200;p.stock[1]++;
-            },out error);
+            },out error)&&LogSpend("rescue_repair_ice",200);
         }
         bool UpgradeControl(SnowUiView view,SnowUiElement e)
         {

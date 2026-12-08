@@ -76,6 +76,7 @@ namespace SnowTrails
             var oldTab=ScreenKey;var horizontal=SnowHorizontalMotion.Capture(screen);RememberScroll();
             CancelBoardActions();RemoveModal(false);back.Clear();if(screen){screen.gameObject.SetActive(false);Destroy(screen.gameObject);}board=null;tutorial=null;
             screen=CreateView(key);
+            if(key=="shop"&&oldTab!="shop")SnowAnalytics.ShopView();
             if(key=="game")
             {
                 screen.Text("338:35","LEVEL "+Session.Level.id.ToString("00"));
@@ -253,12 +254,14 @@ namespace SnowTrails
             if(ScreenKey=="shop"){Message("Boosters are available in bundles.");return false;}
             if(!Profile.unlocked[i]){Message(BoosterNames[i]+" is not unlocked yet.");return false;}
             int cost=BoosterPrices[i];if(Profile.coins<cost){Open("notEnoughCoins");return false;}
-            return Commit(p=>{if(p.coins<cost)throw new InvalidOperationException("Not enough coins.");p.coins-=cost;p.stock[i]++;});
+            if(!Commit(p=>{if(p.coins<cost)throw new InvalidOperationException("Not enough coins.");p.coins-=cost;p.stock[i]++;}))return false;
+            SnowAnalytics.Spend("booster_"+SnowAnalytics.BoosterIds[i],cost);return true;
         }
         void Refill()
         {
             string error;if(!SnowLifeEconomy.BuyFull(store,DateTime.UtcNow,out error))
             {if(Profile.hearts==0&&Profile.coins<SnowLifeEconomy.FullRefillCost)Open("notEnoughCoins");else{Open("livesInfo",false);Message(error);}return;}
+            SnowAnalytics.Spend("life_refill",SnowLifeEconomy.FullRefillCost);
             RemoveModal();back.Clear();ResumeAfterLifeRefill();Message("Lives refilled.");
         }
         void GrantPurchase()
@@ -320,7 +323,7 @@ namespace SnowTrails
             if(n=="Button / Unlock")
             {
                 int cost=purchaseCharacter==1?100:140;if(Profile.coins<cost){Open("notEnoughCoins");return;}
-                if(!Profile.owned[purchaseCharacter]&&!Commit(p=>{p.coins-=cost;p.owned[purchaseCharacter]=true;}))return;back.Clear();Open(purchaseCharacter==1?"rabbitUnlocked":"sealUnlocked",false);return;
+                if(!Profile.owned[purchaseCharacter]){if(!Commit(p=>{p.coins-=cost;p.owned[purchaseCharacter]=true;}))return;SnowAnalytics.Spend(purchaseCharacter==1?"character_rabbit":"character_seal",cost);}back.Clear();Open(purchaseCharacter==1?"rabbitUnlocked":"sealUnlocked",false);return;
             }
             if(n=="Button / Select Now"){if(!Commit(p=>p.selectedCharacter=purchaseCharacter))return;RemoveModal();back.Clear();Refresh();return;}
             if(n.Contains("Shop")||n.Contains("Get Coins")){if(ScreenKey=="game"&&Session.Run!=null&&!Session.Won)RequestLeave("shop");else ShowScreen("shop");return;}

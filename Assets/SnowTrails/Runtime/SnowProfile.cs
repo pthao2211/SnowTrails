@@ -101,7 +101,7 @@ namespace SnowTrails
             bool ok=Commit(p=>{p.SyncHearts(DateTime.UtcNow);if(p.hearts==0)throw new InvalidOperationException("No lives for a new attempt.");
                 int[] thresholds={2,4,6},grants={3,2,1};for(int i=0;i<3;i++)if(level>=thresholds[i]&&!p.unlocked[i]){p.unlocked[i]=true;p.stock[i]+=grants[i];}
                 p.checkpoint=new RunSave{runId=Guid.NewGuid().ToString("N"),levelId=level,character=p.selectedCharacter,board=definition.Initial()};},out error);
-            if(ok)activeLevel=definition;return ok;
+            if(ok){activeLevel=definition;SnowAnalytics.LevelStart(level,store.Data.hearts);}return ok;
         }
         static void UpdateStuck(SnowProfile p,RunSave run,LevelData level)
         {bool stuck=!run.won&&!SnowRules.CanMove(level,run.board);if(stuck&&!run.stuckCharged){var now=DateTime.UtcNow;p.SyncHearts(now);int before=p.hearts;p.LoseHeart(now);if(p.hearts<before)run.lifeSpent=true;run.stuckCharged=true;}else if(!stuck)run.stuckCharged=false;}
@@ -109,37 +109,50 @@ namespace SnowTrails
         {
             result=default(MoveResult);error=null;if(Run==null||Won)return false;
             result=SnowRules.TryMove(Level,Board,direction);if(!result.valid)return false;
-            var next=result;
-            return Commit(p=>{var r=p.checkpoint;r.history.Add(r.board);
+            var next=result;int levelId=Run.levelId;bool firstClear=next.won&&!store.Data.completed.Contains(levelId),wasCharged=Run.stuckCharged;
+            bool ok=Commit(p=>{var r=p.checkpoint;r.history.Add(r.board);
                 if(r.hint!=null && r.hintCursor<r.hint.Count && r.hint[r.hintCursor]==direction)r.hintCursor++;else r.hint=null;
                 r.board=next.next;
                 if(next.won){r.won=true;r.hint=null;if(!p.completed.Contains(r.levelId)){p.completed.Add(r.levelId);p.coins+=30;}string key="win:"+r.runId;if(!p.receipts.Contains(key))p.receipts.Add(key);p.currentLevel=Math.Max(p.currentLevel,r.levelId+1);}
                 UpdateStuck(p,r,Level);},out error);
+            if(ok&&next.won){SnowAnalytics.LevelWin(levelId,Run.history.Count,firstClear);if(firstClear)SnowAnalytics.Earn("level_clear",30);}else LogStuck(ok,levelId,wasCharged);
+            return ok;
         }
+        void LogStuck(bool ok,int levelId,bool wasCharged){if(ok&&Run!=null&&Run.stuckCharged&&!wasCharged)SnowAnalytics.LevelLose(levelId,Run.history.Count,"stuck");}
+        bool AfterBooster(bool ok,int booster,int levelId,bool wasCharged){if(ok){SnowAnalytics.BoosterUse(booster,levelId);LogStuck(ok,levelId,wasCharged);}return ok;}
         public bool Undo(out string error)
         {
             error=null;if(Run==null||Won||Run.history.Count==0){error="There is no move to undo.";return false;}
-            return Commit(p=>{if(!p.unlocked[0]||p.stock[0]<=0)throw new InvalidOperationException("No Undo available.");p.stock[0]--;var r=p.checkpoint;r.board=r.history[r.history.Count-1];r.history.RemoveAt(r.history.Count-1);r.hint=null;UpdateStuck(p,r,Level);},out error);
+            int levelId=Run.levelId;bool wasCharged=Run.stuckCharged;
+            return AfterBooster(Commit(p=>{if(!p.unlocked[0]||p.stock[0]<=0)throw new InvalidOperationException("No Undo available.");p.stock[0]--;var r=p.checkpoint;r.board=r.history[r.history.Count-1];r.history.RemoveAt(r.history.Count-1);r.hint=null;UpdateStuck(p,r,Level);},out error),0,levelId,wasCharged);
         }
         public bool Repair(int cell,out string error)
         {
             error=null;BoardState repaired;
             if(Run==null||Won||!SnowRules.TryRepair(Level,Board,cell,out repaired)){error="Choose an adjacent empty tile.";return false;}
-            return Commit(p=>{if(!p.unlocked[1]||p.stock[1]<=0)throw new InvalidOperationException("No Repair Ice available.");p.stock[1]--;p.checkpoint.board=repaired;p.checkpoint.hint=null;UpdateStuck(p,p.checkpoint,Level);},out error);
+            int levelId=Run.levelId;bool wasCharged=Run.stuckCharged;
+            return AfterBooster(Commit(p=>{if(!p.unlocked[1]||p.stock[1]<=0)throw new InvalidOperationException("No Repair Ice available.");p.stock[1]--;p.checkpoint.board=repaired;p.checkpoint.hint=null;UpdateStuck(p,p.checkpoint,Level);},out error),1,levelId,wasCharged);
         }
         public bool ApplyHint(List<Direction> path,BoardState requested,out string error)
         {
             error=null;if(Run==null||Won||path==null||!Same(Board,requested)){error="The board changed. Please try again.";return false;}
             var state=Board;foreach(var d in path){var move=SnowRules.TryMove(Level,state,d);if(!move.valid){error="This route is no longer valid.";return false;}state=move.next;}
             if(state.player!=Level.goal||state.food!=0){error="No complete route was found.";return false;}
-            return Commit(p=>{if(!p.unlocked[2]||p.stock[2]<=0)throw new InvalidOperationException("No Hint available.");p.stock[2]--;p.checkpoint.hint=new List<Direction>(path);p.checkpoint.hintCursor=0;},out error);
+            int levelId=Run.levelId;
+            return AfterBooster(Commit(p=>{if(!p.unlocked[2]||p.stock[2]<=0)throw new InvalidOperationException("No Hint available.");p.stock[2]--;p.checkpoint.hint=new List<Direction>(path);p.checkpoint.hintCursor=0;},out error),2,levelId,true);
         }
         public static bool Same(BoardState a,BoardState b)=>a.player==b.player&&a.melted==b.melted&&a.food==b.food&&a.balls==b.balls;
         // Confirming Home forfeits an unfinished attempt. A previously charged loss is not charged again.
-        public bool Abandon(out string error)=>Commit(p=>{
-            var run=p.checkpoint;
-            if(run!=null&&!run.won&&!run.lifeSpent&&!run.stuckCharged)p.LoseHeart(DateTime.UtcNow);
-            p.checkpoint=null;
-        },out error);
+        public bool Abandon(out string error)
+        {
+            var before=Run;bool quit=before!=null&&!before.won&&!before.stuckCharged;int levelId=quit?before.levelId:0,moves=quit?before.history.Count:0;
+            bool ok=Commit(p=>{
+                var run=p.checkpoint;
+                if(run!=null&&!run.won&&!run.lifeSpent&&!run.stuckCharged)p.LoseHeart(DateTime.UtcNow);
+                p.checkpoint=null;
+            },out error);
+            if(ok&&quit)SnowAnalytics.LevelLose(levelId,moves,"quit");
+            return ok;
+        }
     }
 }
