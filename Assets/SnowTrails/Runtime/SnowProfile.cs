@@ -17,6 +17,8 @@ namespace SnowTrails
         public bool music=true,sound=true,vibration=true,reducedMotion;
         public float volume=.75f;
         public int lifeAdDay,lifeAdsUsed;
+        // UTC ticks of the last local save; used to pick the newer wallet when merging with the cloud copy.
+        public long savedTicks;
         public void SyncLifeAdDay(DateTime localNow)
         {
             int day=localNow.Year*10000+localNow.Month*100+localNow.Day;
@@ -57,6 +59,7 @@ namespace SnowTrails
         public SnowProfile Data {get;private set;}
         public string Path {get;}
         public bool RecoveredBackup {get;private set;}
+        public event Action Saved;
         public ProfileStore(string path=null)
         {
             Path=path??System.IO.Path.Combine(Application.persistentDataPath,"snow-trails-v1.json");
@@ -73,9 +76,10 @@ namespace SnowTrails
         }
         public void Save()
         {
-            Validate(Data);Directory.CreateDirectory(System.IO.Path.GetDirectoryName(Path));
+            Validate(Data);Data.savedTicks=DateTime.UtcNow.Ticks;Directory.CreateDirectory(System.IO.Path.GetDirectoryName(Path));
             string temp=Path+".tmp";File.WriteAllText(temp,JsonConvert.SerializeObject(Data,Formatting.Indented));
             if(File.Exists(Path))File.Replace(temp,Path,Path+".bak");else File.Move(temp,Path);
+            try{Saved?.Invoke();}catch(Exception e){Debug.LogException(e);}
         }
         public bool Commit(Action<SnowProfile> edit,out string error)
         {
