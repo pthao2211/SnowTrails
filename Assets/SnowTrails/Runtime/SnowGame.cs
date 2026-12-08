@@ -54,7 +54,7 @@ namespace SnowTrails
                 store=new ProfileStore(path);Session=new SnowSession(store);
                 models=JsonConvert.DeserializeObject<List<UiModel>>(Resources.Load<TextAsset>("SnowTrails/ui-scenes").text).ToDictionary(m=>m.key);
                 rewardedAds=gameObject.AddComponent<SnowRewardedAds>();
-                var playerSave=store;gameObject.AddComponent<SnowCloudSave>().Attach(playerSave,()=>playerStore==null&&store==playerSave&&Session.Run==null&&!modal&&!IsMoving,Refresh);
+                var playerSave=store;gameObject.AddComponent<SnowCloudSave>().Attach(playerSave,()=>store==playerSave&&Session.Run==null&&!modal&&!IsMoving,Refresh);
                 gameAudio=gameObject.AddComponent<SnowAudio>();gameAudio.Setup(this,rewardedAds);
                 ShowScreen("loading");
             }
