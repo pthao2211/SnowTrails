@@ -204,7 +204,7 @@ namespace SnowTrails
                 modal.Text("395:2899",Profile.hearts+" / 5");
                 modal.Text("395:3003",Profile.hearts+" / 5 lives");
                 modal.Text("395:3004",Profile.hearts>=5?"Lives are full":"Next life in "+Profile.Timer(DateTime.UtcNow));
-                modal.Text("395:3005",Profile.hearts>=5?"You're ready for an adventure.":"1 life every 30 minutes");
+                modal.Text("395:3005",Profile.hearts>=5?"You're ready for an adventure.":"1 life every "+SnowTuning.HeartRefillMinutes+" minutes");
                 modal.Text("395:2951",Profile.Timer(DateTime.UtcNow));
                 if(modal.key=="stuck")ConfigureRescue();
                 RefreshAddedBooster();

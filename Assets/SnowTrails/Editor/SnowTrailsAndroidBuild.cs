@@ -6,8 +6,8 @@ using UnityEngine;
 
 public static class SnowTrailsAndroidBuild
 {
-    public const string Version="0.4.0";
-    public const int VersionCode=20;
+    public const string Version="0.5.0";
+    public const int VersionCode=21;
     // Play builds have no Debug button or level picker; test builds keep both.
     static bool PlayBuild=>SessionState.GetBool("SnowTrails.BuildPlay",false);
     public static string Output=>Path.GetFullPath(Path.Combine(Application.dataPath,"../Builds/Android/"+(PlayBuild?"SnowTrails-":"SnowTrails-Test-")+Version+".apk"));

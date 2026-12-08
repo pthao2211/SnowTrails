@@ -43,9 +43,9 @@ namespace SnowTrails
             winBonus=0;bool replay=!firstClear;
             foreach(var e in modal.Elements)if(e.sourceName=="Next feature progress")e.gameObject.SetActive(false);
             ButtonLabel(modal.Find("395:2867"),replay?"HOME":"CLAIM");
-            var doubled=modal.Find("395:2868");ButtonLabel(doubled,"60 COINS\nAD ×2");
+            var doubled=modal.Find("395:2868");ButtonLabel(doubled,SnowTuning.LevelClearCoins*2+" COINS\nAD ×2");
             if(doubled)doubled.gameObject.SetActive(!replay);
-            modal.Text("395:2866",replay?"+0":"+30");
+            modal.Text("395:2866",replay?"+0":"+"+SnowTuning.LevelClearCoins);
             if(replay)modal.Text("395:2854","Level replay · reward already collected");
             if(Session.Run!=null)
             {
@@ -99,7 +99,7 @@ namespace SnowTrails
                 if(!paid){var g=e.GetComponent<CanvasGroup>();if(!g)g=e.gameObject.AddComponent<CanvasGroup>();g.alpha=remaining>0?1:.5f;}
             }
             modal.Text("395:3003",Profile.hearts+" / 5 lives");
-            modal.Text("395:3005",Profile.hearts==5?"You're ready for an adventure.":"1 life every 30 minutes");
+            modal.Text("395:3005",Profile.hearts==5?"You're ready for an adventure.":"1 life every "+SnowTuning.HeartRefillMinutes+" minutes");
             foreach(var text in modal.GetComponentsInChildren<TMP_Text>(true))if(text.name=="Life ad allowance")text.text="Life ads left today: "+remaining+" / "+SnowLifeEconomy.DailyLifeAdLimit;
         }
         void ClaimWin(bool doubled)
@@ -107,7 +107,7 @@ namespace SnowTrails
             if(rewardTransition||ModalKey!="win"||Session.Run==null||!Session.Won)return;
             if(doubled&&firstClear&&winBonus==0)
             {
-                if(!rewardedAds){Message("Ads are not available yet. You can still claim 30 coins.");return;}
+                if(!rewardedAds){Message("Ads are not available yet. You can still claim "+SnowTuning.LevelClearCoins+" coins.");return;}
                 var requestedStore=store;string run=Session.Run.runId;int level=Session.Run.levelId;bool granted=false;
                 bool opened=rewardedAds.Show(receipt=>{
                     string error;
@@ -115,15 +115,15 @@ namespace SnowTrails
                         string key="win-bonus:"+level;
                         if(p.receipts.Contains(key)||p.receipts.Contains(receipt))return;
                         if(!p.completed.Contains(level))throw new InvalidOperationException("Complete the level before claiming.");
-                        p.receipts.Add(key);p.receipts.Add(receipt);p.coins+=30;granted=true;
+                        p.receipts.Add(key);p.receipts.Add(receipt);p.coins+=SnowTuning.LevelClearCoins;granted=true;
                     },out error)){granted=false;Message("Could not save the reward. "+error);}
                 },()=>{
                     if(store!=requestedStore||Session.Run==null||Session.Run.runId!=run)return;
-                    if(granted){winBonus=30;ClaimWin(false);}else Message("No bonus received. You can still claim 30 coins.");
+                    if(granted){winBonus=SnowTuning.LevelClearCoins;ClaimWin(false);}else Message("No bonus received. You can still claim "+SnowTuning.LevelClearCoins+" coins.");
                 },SnowAdPlacement.WinCoins,UseSampleAds);
-                if(!opened)Message(rewardedAds.Status+" You can still claim 30 coins.");return;
+                if(!opened)Message(rewardedAds.Status+" You can still claim "+SnowTuning.LevelClearCoins+" coins.");return;
             }
-            int amount=firstClear?30+winBonus:0;
+            int amount=firstClear?SnowTuning.LevelClearCoins+winBonus:0;
             Vector2 from=new Vector2(215,-466);var icon=modal.Find("395:2855");
             if(icon)from=(Vector2)canvasRoot.InverseTransformPoint(icon.transform.TransformPoint(((RectTransform)icon.transform).rect.center))-new Vector2(canvasRoot.rect.xMin,canvasRoot.rect.yMax);
             string errorMessage;if(!Session.Abandon(out errorMessage)){Message(errorMessage);return;}

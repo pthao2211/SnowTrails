@@ -4,7 +4,8 @@ namespace SnowTrails
 {
     public static class SnowLifeEconomy
     {
-        public const int FullRefillCost=300,DailyLifeAdLimit=3;
+        public static int FullRefillCost=>SnowTuning.LifeRefillCost;
+        public static int DailyLifeAdLimit=>SnowTuning.DailyLifeAds;
         public static bool BuyFull(ProfileStore store,DateTime utc,out string error)
         {
             store.Data.SyncHearts(utc);
@@ -24,7 +25,7 @@ namespace SnowTrails
                 p.SyncLifeAdDay(local);p.SyncHearts(utc);
                 if(p.receipts.Contains(receipt)||p.lifeAdsUsed>=DailyLifeAdLimit)return;
                 p.receipts.Add(receipt);p.lifeAdsUsed++;p.hearts=Math.Min(5,p.hearts+1);
-                if(p.hearts==5)p.nextHeartTicks=0;else if(p.nextHeartTicks==0)p.nextHeartTicks=utc.AddMinutes(30).Ticks;
+                if(p.hearts==5)p.nextHeartTicks=0;else if(p.nextHeartTicks==0)p.nextHeartTicks=utc.AddMinutes(SnowTuning.HeartRefillMinutes).Ticks;
                 awarded=true;
             },out error);
             granted=saved&&awarded;return saved;

@@ -33,16 +33,16 @@ namespace SnowTrails
         {
             hearts=Mathf.Clamp(hearts,0,5);
             if(hearts>=5){nextHeartTicks=0;return;}
-            if(nextHeartTicks==0){nextHeartTicks=utc.AddMinutes(30).Ticks;return;}
+            if(nextHeartTicks==0){nextHeartTicks=utc.AddMinutes(SnowTuning.HeartRefillMinutes).Ticks;return;}
             if(utc.Ticks<nextHeartTicks)return;
-            long periods=1+(utc.Ticks-nextHeartTicks)/TimeSpan.FromMinutes(30).Ticks;
+            long period=TimeSpan.FromMinutes(SnowTuning.HeartRefillMinutes).Ticks,periods=1+(utc.Ticks-nextHeartTicks)/period;
             hearts=Math.Min(5,hearts+(int)Math.Min(5,periods));
-            nextHeartTicks=hearts==5?0:nextHeartTicks+periods*TimeSpan.FromMinutes(30).Ticks;
+            nextHeartTicks=hearts==5?0:nextHeartTicks+periods*period;
         }
         public string Timer(DateTime now)
         {SyncHearts(now);if(hearts==5)return "5/5";var t=TimeSpan.FromTicks(Math.Max(0,nextHeartTicks-now.Ticks));return ((int)t.TotalMinutes).ToString("00")+":"+t.Seconds.ToString("00");}
         public void LoseHeart(DateTime now)
-        {SyncHearts(now);bool full=hearts==5;if(hearts>0)hearts--;if(full)nextHeartTicks=now.AddMinutes(30).Ticks;}
+        {SyncHearts(now);bool full=hearts==5;if(hearts>0)hearts--;if(full)nextHeartTicks=now.AddMinutes(SnowTuning.HeartRefillMinutes).Ticks;}
     }
     [Serializable] public sealed class RunSave
     {
@@ -117,9 +117,9 @@ namespace SnowTrails
             bool ok=Commit(p=>{var r=p.checkpoint;r.history.Add(r.board);
                 if(r.hint!=null && r.hintCursor<r.hint.Count && r.hint[r.hintCursor]==direction)r.hintCursor++;else r.hint=null;
                 r.board=next.next;
-                if(next.won){r.won=true;r.hint=null;if(!p.completed.Contains(r.levelId)){p.completed.Add(r.levelId);p.coins+=30;}string key="win:"+r.runId;if(!p.receipts.Contains(key))p.receipts.Add(key);p.currentLevel=Math.Max(p.currentLevel,r.levelId+1);}
+                if(next.won){r.won=true;r.hint=null;if(!p.completed.Contains(r.levelId)){p.completed.Add(r.levelId);p.coins+=SnowTuning.LevelClearCoins;}string key="win:"+r.runId;if(!p.receipts.Contains(key))p.receipts.Add(key);p.currentLevel=Math.Max(p.currentLevel,r.levelId+1);}
                 UpdateStuck(p,r,Level);},out error);
-            if(ok&&next.won){SnowAnalytics.LevelWin(levelId,Run.history.Count,firstClear);if(firstClear)SnowAnalytics.Earn("level_clear",30);}else LogStuck(ok,levelId,wasCharged);
+            if(ok&&next.won){SnowAnalytics.LevelWin(levelId,Run.history.Count,firstClear);if(firstClear)SnowAnalytics.Earn("level_clear",SnowTuning.LevelClearCoins);}else LogStuck(ok,levelId,wasCharged);
             return ok;
         }
         void LogStuck(bool ok,int levelId,bool wasCharged){if(ok&&Run!=null&&Run.stuckCharged&&!wasCharged)SnowAnalytics.LevelLose(levelId,Run.history.Count,"stuck");}
