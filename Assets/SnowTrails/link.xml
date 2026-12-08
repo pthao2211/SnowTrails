@@ -1,0 +1,6 @@
+<linker>
+  <assembly fullname="SnowTrails.Runtime">
+    <type fullname="SnowTrails.*" preserve="all" />
+  </assembly>
+  <assembly fullname="Newtonsoft.Json" preserve="all" />
+</linker>

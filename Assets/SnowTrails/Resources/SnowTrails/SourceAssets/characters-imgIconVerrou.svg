@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon / verrou">
+<path id="Vector" d="M4.08333 5.71667V3.61667C4.08333 0.466667 9.91667 0.466667 9.91667 3.61667V5.71667" stroke-width="1.63333" stroke="#658AAB"/>
+<path id="Vector_2" d="M9.91667 5.13333H4.08333C3.2457 5.13333 2.56667 5.81237 2.56667 6.65V11.55C2.56667 12.3876 3.2457 13.0667 4.08333 13.0667H9.91667C10.7543 13.0667 11.4333 12.3876 11.4333 11.55V6.65C11.4333 5.81237 10.7543 5.13333 9.91667 5.13333Z" fill="#658AAB"/>
+<path id="Vector_3" d="M7 9.56667C7.5799 9.56667 8.05 9.09657 8.05 8.51667C8.05 7.93677 7.5799 7.46667 7 7.46667C6.4201 7.46667 5.95 7.93677 5.95 8.51667C5.95 9.09657 6.4201 9.56667 7 9.56667Z" fill="#E9F5FF"/>
+<g id="Vector_4">
+<path d="M7 9.1V10.85Z" fill="black"/>
+<path d="M7 9.1V10.85" stroke-width="0.816667" stroke-linecap="round" stroke="#E9F5FF"/>
+</g>
+</g>
+</svg>

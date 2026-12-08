@@ -1,0 +1,33 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="74" height="74" viewBox="0 0 74 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Snow Trails / Tile / Ice">
+<path id="Ice / raised blue base" d="M15 4.5H59C67.0081 4.5 73.5 10.9919 73.5 19V59C73.5 67.0081 67.0081 73.5 59 73.5H15C6.99187 73.5 0.5 67.0081 0.5 59V19C0.5 10.9919 6.99187 4.5 15 4.5Z" fill="url(#paint0_linear_0_110)" stroke="#348FCA"/>
+<g id="Ice / translucent surface">
+<g filter="url(#filter0_i_0_110)">
+<rect width="74" height="70" rx="15" fill="url(#paint1_linear_0_110)"/>
+</g>
+<rect x="0.55" y="0.55" width="72.9" height="68.9" rx="14.45" stroke="#F8FFFF" stroke-width="1.1"/>
+</g>
+<path id="Ice / inner rim" d="M15 3.35H59C65.4341 3.35 70.65 8.56588 70.65 15V55C70.65 61.4341 65.4341 66.65 59 66.65H15C8.56588 66.65 3.35 61.4341 3.35 55V15C3.35 8.56588 8.56588 3.35 15 3.35Z" stroke-width="0.7" stroke="#D8F9FF"/>
+<ellipse id="Ice / soft glint" cx="18" cy="10" rx="11" ry="4" fill="white" fill-opacity="0.58"/>
+</g>
+<defs>
+<filter id="filter0_i_0_110" x="0" y="-3" width="74" height="73" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-3"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.25 0 0 0 0 0.63 0 0 0 0 0.83 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_110"/>
+</filter>
+<linearGradient id="paint0_linear_0_110" x1="37" y1="4" x2="37" y2="74" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8EDEF8"/>
+<stop offset="1" stop-color="#49AEDF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_110" x1="37" y1="0" x2="37" y2="70" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F5FEFF"/>
+<stop offset="1" stop-color="#B6E8F9"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,299 @@
+[
+  {
+    "id": 1,
+    "name": "Lv1",
+    "rows": [
+      "S.F.F",
+      ".#.#.",
+      ".....",
+      "##.#H"
+    ],
+    "lesson": "Swipe one tile at a time. Ice melts behind you. Collect all food, then go home.",
+    "tutorial": "basics",
+    "difficulty": "Easy",
+    "solution": "RRRRDDD",
+    "steps": 7,
+    "states": 33,
+    "foodCount": 2,
+    "pushes": 0,
+    "fills": 0
+  },
+  {
+    "id": 2,
+    "name": "Lv2",
+    "rows": [
+      "S...F",
+      ".##..",
+      "...#.",
+      "#...H"
+    ],
+    "lesson": "Undo restores your last move, including melted ice and collected food.",
+    "tutorial": "undo",
+    "difficulty": "Easy",
+    "solution": "RRRRDDD",
+    "steps": 7,
+    "states": 24,
+    "foodCount": 1,
+    "pushes": 0,
+    "fills": 0
+  },
+  {
+    "id": 3,
+    "name": "Lv3",
+    "rows": [
+      "S...F",
+      ".#...",
+      "...#.",
+      "F...H"
+    ],
+    "lesson": "Choose which food to collect first. Keep a route to your home.",
+    "tutorial": "",
+    "difficulty": "Medium",
+    "solution": "DDDRURUURRDDD",
+    "steps": 13,
+    "states": 225,
+    "foodCount": 2,
+    "pushes": 0,
+    "fills": 0
+  },
+  {
+    "id": 4,
+    "name": "Lv4",
+    "rows": [
+      "S....",
+      ".##..",
+      ".#...",
+      "F...H"
+    ],
+    "lesson": "Repair one melted tile directly above, below, left or right. Tap the tile yourself.",
+    "tutorial": "repair",
+    "difficulty": "Easy",
+    "solution": "DDDRRRR",
+    "steps": 7,
+    "states": 38,
+    "foodCount": 1,
+    "pushes": 0,
+    "fills": 0
+  },
+  {
+    "id": 5,
+    "name": "Lv5",
+    "rows": [
+      "S.#.F",
+      "..#..",
+      "#...F",
+      ".###.",
+      "##..H"
+    ],
+    "lesson": "Look ahead before crossing a narrow connection.",
+    "tutorial": "",
+    "difficulty": "Medium",
+    "solution": "DRDRRUURDDDD",
+    "steps": 12,
+    "states": 55,
+    "foodCount": 2,
+    "pushes": 0,
+    "fills": 0
+  },
+  {
+    "id": 6,
+    "name": "Lv6",
+    "rows": [
+      "S...F",
+      "####.",
+      ".....",
+      ".####",
+      "F...H"
+    ],
+    "lesson": "Hint shows a complete route from here. You still move the character yourself.",
+    "tutorial": "hint",
+    "difficulty": "Easy",
+    "solution": "RRRRDDLLLLDDRRRR",
+    "steps": 16,
+    "states": 17,
+    "foodCount": 2,
+    "pushes": 0,
+    "fills": 0
+  },
+  {
+    "id": 7,
+    "name": "Lv7",
+    "rows": [
+      "S....",
+      ".##.#",
+      "..>F.",
+      ".##.#",
+      "....H"
+    ],
+    "lesson": "You can enter an arrow tile from any side. Leave it only in the arrow direction.",
+    "tutorial": "arrow",
+    "difficulty": "Easy",
+    "solution": "DDRRRDDR",
+    "steps": 8,
+    "states": 36,
+    "foodCount": 1,
+    "pushes": 0,
+    "fills": 0
+  },
+  {
+    "id": 8,
+    "name": "Lv8",
+    "rows": [
+      "S..F.",
+      ".v<..",
+      "..###",
+      "F...H"
+    ],
+    "lesson": "Plan the food order and the direction you enter each arrow. Watch your way out.",
+    "tutorial": "",
+    "difficulty": "Hard",
+    "solution": "RRRDLLDLDRRRR",
+    "steps": 13,
+    "states": 95,
+    "foodCount": 2,
+    "pushes": 0,
+    "fills": 0
+  },
+  {
+    "id": 9,
+    "name": "Lv9",
+    "rows": [
+      "#...H",
+      "#S.##",
+      "#O.##",
+      "#.F##",
+      "#####"
+    ],
+    "lesson": "Walk around the snowball, then push it into a melted tile to rebuild the path.",
+    "tutorial": "snowball",
+    "difficulty": "Easy",
+    "solution": "RDDLUUURRR",
+    "steps": 10,
+    "states": 30,
+    "foodCount": 1,
+    "pushes": 1,
+    "fills": 1
+  },
+  {
+    "id": 10,
+    "name": "Lv10",
+    "rows": [
+      "#.>F.H",
+      "#S.###",
+      "#O.###",
+      "#.F###",
+      "######"
+    ],
+    "lesson": "Rebuild the path before following the arrow.",
+    "tutorial": "",
+    "difficulty": "Medium",
+    "solution": "RDDLUUURRRR",
+    "steps": 11,
+    "states": 26,
+    "foodCount": 2,
+    "pushes": 1,
+    "fills": 1
+  },
+  {
+    "id": 11,
+    "name": "Lv11",
+    "rows": [
+      "S....v",
+      ".#..#F",
+      "F#F...",
+      "..##..",
+      "#>...H"
+    ],
+    "lesson": "Plan the order of all three foods and keep your exit open.",
+    "tutorial": "",
+    "difficulty": "Hard",
+    "solution": "DDDRDRRRUULLUURRRDDDD",
+    "steps": 21,
+    "states": 263,
+    "foodCount": 3,
+    "pushes": 0,
+    "fills": 0
+  },
+  {
+    "id": 12,
+    "name": "Lv12",
+    "rows": [
+      "H...#",
+      "##.S#",
+      "##.O#",
+      "##F.#",
+      "#####"
+    ],
+    "lesson": "One snowball, one food. Rebuild the path and get home.",
+    "tutorial": "",
+    "difficulty": "Easy",
+    "solution": "LDDRUUULLL",
+    "steps": 10,
+    "states": 30,
+    "foodCount": 1,
+    "pushes": 1,
+    "fills": 1
+  },
+  {
+    "id": 13,
+    "name": "Lv13",
+    "rows": [
+      "#..F.H",
+      "#SF.##",
+      "#.O.##",
+      "#.F###",
+      "######"
+    ],
+    "lesson": "Move the snowball into position before you fill the gap.",
+    "tutorial": "",
+    "difficulty": "Medium",
+    "solution": "RRDLDLUUURRRR",
+    "steps": 13,
+    "states": 71,
+    "foodCount": 3,
+    "pushes": 2,
+    "fills": 1
+  },
+  {
+    "id": 14,
+    "name": "Lv14",
+    "rows": [
+      "#...FH",
+      "#S.v##",
+      "#.O.##",
+      "#^..##",
+      "#.F..#",
+      "#F...#"
+    ],
+    "lesson": "Plan your snowball pushes and the route through both arrows.",
+    "tutorial": "",
+    "difficulty": "Medium",
+    "solution": "RDRDLDDLUUUUURRRR",
+    "steps": 17,
+    "states": 1703,
+    "foodCount": 3,
+    "pushes": 4,
+    "fills": 1
+  },
+  {
+    "id": 15,
+    "name": "Lv15",
+    "rows": [
+      "#.F..H",
+      "#S.v##",
+      "#.O.##",
+      "#^..##",
+      "#.#..#",
+      "#F..F#"
+    ],
+    "lesson": "Collect all food and bring your friends safely home. The final Japan challenge.",
+    "tutorial": "",
+    "difficulty": "Hard",
+    "solution": "RRDLDRDRDLLLUUUUURRRR",
+    "steps": 21,
+    "states": 373,
+    "foodCount": 3,
+    "pushes": 2,
+    "fills": 1
+  }
+]

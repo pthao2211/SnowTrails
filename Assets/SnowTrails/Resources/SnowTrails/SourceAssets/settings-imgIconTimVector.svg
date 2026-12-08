@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon / tim &#194;&#183; vector">
+<path id="Vector" d="M22 9.53333C15.4 -0.733334 2.2 1.1 2.2 12.8333C2.2 22.7333 12.8333 32.2667 22 40.3333C31.1667 32.2667 41.8 22.7333 41.8 12.8333C41.8 1.1 28.6 -0.733334 22 9.53333Z" fill="url(#paint0_linear_0_39)" stroke-width="1.1" stroke="#BB2943"/>
+<path id="Vector_2" opacity="0.6" d="M12.4393 12.5782C14.5138 10.9574 15.3869 8.60862 14.3895 7.33201C13.3921 6.05541 10.9019 6.3344 8.82739 7.95517C6.75291 9.57593 5.87976 11.9247 6.87715 13.2013C7.87454 14.4779 10.3648 14.1989 12.4393 12.5782Z" fill="white"/>
+<path id="Vector_3" opacity="0.45" d="M29.7 7.33333C31.5225 7.33333 33 6.67668 33 5.86667C33 5.05665 31.5225 4.4 29.7 4.4C27.8775 4.4 26.4 5.05665 26.4 5.86667C26.4 6.67668 27.8775 7.33333 29.7 7.33333Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_39" x1="2.2" y1="2.82147" x2="9.33494" y2="40.4821" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF6A73"/>
+<stop offset="0.47" stop-color="#FF3F51"/>
+<stop offset="1" stop-color="#DD193B"/>
+</linearGradient>
+</defs>
+</svg>

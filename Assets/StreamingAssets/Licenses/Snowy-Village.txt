@@ -1,0 +1,16 @@
+Music: "Snowy Village"
+Author: Louswan
+Source: https://opengameart.org/content/snowy-village
+Original file: https://opengameart.org/sites/default/files/snowy_village_4.ogg
+License: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+Full license: CC-BY-3.0.txt in this directory.
+
+Used as background music in Snow Trails.
+The supplied source recording is unchanged: no remix, trimming, EQ,
+time stretching or pitch changes. Unity imports it for playback.
+The game applies playback volume, fades, looping and temporary attenuation.
+No endorsement by the author is implied.
+
+Source SHA-256:
+e1f88e9319ad1b6edbfd9aa756a7858d6a08c063e614d145e9270adb5562cadc

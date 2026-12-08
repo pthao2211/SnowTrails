@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Snow Trails · Level Tool</title>
+<link rel="icon" href="../../Assets/SnowTrails/Resources/SnowTrails/Native/avatar-penguin.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="logo"></span>Level Tool</div>
+    <div class="picker">
+      <button class="icon" id="prevLevel" title="Level trước (Page Up)">‹</button>
+      <select id="levelSelect" title="Chọn level"></select>
+      <button class="icon" id="nextLevel" title="Level sau (Page Down)">›</button>
+    </div>
+    <nav class="stepper" id="stepper">
+      <button class="step" data-step="0"><b>1</b><span><em>Bàn chơi</em><small id="step0sub"></small></span><i></i></button>
+      <span class="link"></span>
+      <button class="step" data-step="1"><b>2</b><span><em>Vật phẩm</em><small id="step1sub"></small></span><i></i></button>
+      <span class="link"></span>
+      <button class="step" data-step="2"><b>3</b><span><em>Chướng ngại</em><small id="step2sub"></small></span><i></i></button>
+    </nav>
+    <div class="grow"></div>
+    <button class="icon" id="undoBtn" title="Hoàn tác (Ctrl+Z)">↶</button>
+    <button class="icon" id="redoBtn" title="Làm lại (Ctrl+Y)">↷</button>
+    <button class="pill" id="statusPill" title="Xem chi tiết kiểm tra"></button>
+    <button class="btn green" id="playBtn">▶ Chơi thử <kbd>F5</kbd></button>
+    <button class="btn blue" id="saveBtn">Lưu <kbd>Ctrl+S</kbd></button>
+    <div class="menuwrap">
+      <button class="btn" id="menuBtn">Nhập / Xuất ▾</button>
+      <div class="menu" id="menu">
+        <button data-act="import">⤓ Nhập level từ file JSON…</button>
+        <button data-act="exportOne">⤒ Xuất level đang mở…</button>
+        <button data-act="exportAll">⤒ Xuất tất cả level…</button>
+        <hr>
+        <button data-act="reload">⟳ Tải lại từ file game</button>
+        <button data-act="folder">📁 Chọn lại thư mục SnowTrails</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="left">
+    <div class="paneltitle" id="libTitle"></div>
+    <div id="library"></div>
+    <div class="libhelp" id="libHelp"></div>
+  </aside>
+
+  <main class="center" id="center">
+    <div class="viewbar">
+      <div class="seg">
+        <button id="viewNormal" class="on">Bình thường</button>
+        <button id="viewRoute">Hiện đường đi</button>
+      </div>
+      <div class="grow"></div>
+      <span class="sizechip" id="sizeChip"></span>
+    </div>
+    <div class="stage" id="stage"><div class="board" id="board"></div></div>
+    <div class="hintbar">Chuột trái: đặt · Kéo: tô nhiều ô · Chuột phải: xóa thành băng · Phím 1–6: chọn đồ · Tab: sang bước kế · Ctrl+Z: hoàn tác</div>
+  </main>
+
+  <aside class="right">
+    <div class="tabs" id="tabs">
+      <button data-tab="items" class="on">Trong màn</button>
+      <button data-tab="info">Thông tin</button>
+      <button data-tab="check">Kiểm tra</button>
+    </div>
+    <div class="tabbody" id="tab-items"></div>
+    <div class="tabbody hidden" id="tab-info">
+      <label>ID <input id="fId" disabled></label>
+      <label>Tên level <input id="fName" maxlength="40"></label>
+      <label>Độ khó</label>
+      <div class="seg wide" id="fDiff"><button data-v="Easy">Dễ</button><button data-v="Medium">Vừa</button><button data-v="Hard">Khó</button></div>
+      <label>Hướng dẫn (tutorial)
+        <select id="fTut">
+          <option value="">Không có</option><option value="basics">basics – cách chơi</option><option value="undo">undo – mở Undo</option>
+          <option value="repair">repair – mở Vá băng</option><option value="hint">hint – mở Gợi ý</option><option value="arrow">arrow – ô mũi tên</option><option value="snowball">snowball – cầu tuyết</option>
+        </select></label>
+      <label>Lời nhắn trong màn (tiếng Anh) <textarea id="fLesson" rows="4"></textarea></label>
+      <p class="note">Độ khó, hướng dẫn và lời nhắn được lưu cùng level.</p>
+    </div>
+    <div class="tabbody hidden" id="tab-check"></div>
+  </aside>
+
+  <footer class="strip">
+    <div class="striphead">
+      <b>Thứ tự level</b><span id="stripCount"></span>
+      <span class="note">Kéo thả để đổi thứ tự · ID chạy theo thứ tự</span>
+      <div class="grow"></div>
+      <button class="btn small" id="dupBtn">⧉ Nhân bản</button>
+      <button class="btn small danger" id="delBtn">🗑 Xóa level</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+  </footer>
+</div>
+
+<div class="play hidden" id="play">
+  <div class="playtop">
+    <b id="playTitle">Chơi thử</b>
+    <div class="chars" id="chars"></div>
+    <span class="counter" id="playFood"></span>
+    <span class="counter" id="playMoves"></span>
+    <div class="grow"></div>
+    <button class="btn" id="pUndo">↶ Undo <kbd>Z</kbd></button>
+    <button class="btn" id="pRestart">↻ Chơi lại <kbd>R</kbd></button>
+    <button class="btn" id="pHint">💡 Gợi ý <kbd>H</kbd></button>
+    <button class="btn" id="pSolve">▶ Xem lời giải</button>
+    <button class="btn blue" id="pExit">✕ Quay lại sửa <kbd>Esc</kbd></button>
+  </div>
+  <div class="playstage" id="playStage"><div class="board" id="playBoard"></div><div class="toast hidden" id="toast"></div></div>
+  <div class="playhelp">Phím mũi tên / WASD để đi · Hoặc bấm ô bên cạnh nhân vật · Hoặc vuốt chuột trên bàn</div>
+  <div class="banner hidden" id="banner"></div>
+</div>
+
+<div class="modal hidden" id="modal"><div class="card" id="modalCard"></div></div>
+
+<div class="connect hidden" id="connect">
+  <div class="card">
+    <h1>Snow Trails · Level Tool</h1>
+    <p>Tool đọc và lưu thẳng vào level của game. Lần đầu cần chọn thư mục project:</p>
+    <code id="connectPath">C:\Users\LOQ\Downloads\SnowTrails</code>
+    <p class="note" id="connectMsg"></p>
+    <button class="btn blue big" id="connectBtn">📁 Chọn thư mục SnowTrails</button>
+    <p class="note">Trình duyệt sẽ hỏi cho phép "Xem và sửa file" — bấm Cho phép. Tool chỉ sửa file levels.json và ghi bản sao lưu vào LevelEditorBackups.</p>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

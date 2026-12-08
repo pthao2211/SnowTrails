@@ -1,0 +1,27 @@
+SNOW TRAILS — PRODUCT / UNITY PROJECT
+Updated: 08/12/2026
+
+Open this folder in Unity Hub using Unity 2022.3.62f3.
+Main scene: Assets/SnowTrails/Scenes/SnowTrails.unity
+Latest Android APK: Builds/Android/SnowTrails-0.4.0.apk (code20, 78 MB)
+  Normal play build: no DEBUG button or level picker; No Ads offer removed
+  from the Shop; textures compressed (ASTC 6x6) for Android.
+  Menu "Snow Trails/Build Android Play APK" makes this build;
+  "Snow Trails/Build Android Test APK" still makes a test build with DEBUG.
+  Both are signed with the local debug key (not a Play Store upload key).
+15 playable levels.
+Level tool: double-click "Snow Trails Level Tool.cmd" (saves into the game levels).
+AdMob publisher IDs are configured. Google account/app approval is pending;
+commercial ad impressions have not been verified.
+In-app purchases and iOS delivery are not enabled.
+
+Required project files: Assets, Packages, ProjectSettings and all .meta files.
+Library, Temp, Logs and UserSettings are local Unity working data, retained
+because this project is open. Unity can regenerate caches when closed.
+
+Earlier builds, test captures and generated IDE files were archived at:
+C:\Users\LOQ\Documents\Codex\2026-10-21\cho\archive\Project-Product-Cleanup-2026-12-08
+Test APK 0.3.6 and its checks: ...\cho\archive\Builds-Android-Test-0.3.6
+
+Current GDD/spec/context remain in the original workspace:
+C:\Users\LOQ\Documents\Codex\2026-10-21\cho

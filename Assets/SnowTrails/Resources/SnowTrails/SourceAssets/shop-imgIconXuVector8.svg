@@ -1,0 +1,42 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32.68" height="32.68" viewBox="0 0 32.68 32.68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon / xu &#194;&#183; vector">
+<path id="Vector" d="M16.34 31.3183C24.6123 31.3183 31.3183 24.6123 31.3183 16.34C31.3183 8.0677 24.6123 1.36167 16.34 1.36167C8.0677 1.36167 1.36167 8.0677 1.36167 16.34C1.36167 24.6123 8.0677 31.3183 16.34 31.3183Z" fill="url(#paint0_linear_0_81)" stroke-width="1.08933" stroke="#D9870A"/>
+<path id="Vector_2" d="M28.8673 16.34C28.8673 23.2587 23.2587 28.8673 16.34 28.8673C9.42135 28.8673 3.81267 23.2587 3.81267 16.34C3.81267 9.42135 9.42135 3.81267 16.34 3.81267C23.2587 3.81267 28.8673 9.42135 28.8673 16.34Z" stroke-width="1.08933" stroke="#FFF0A7"/>
+<path id="Vector_3" d="M16.34 26.961C22.2058 26.961 26.961 22.2058 26.961 16.34C26.961 10.4742 22.2058 5.719 16.34 5.719C10.4742 5.719 5.719 10.4742 5.719 16.34C5.719 22.2058 10.4742 26.961 16.34 26.961Z" fill="#FFC238" stroke-width="0.544667" stroke="#E9A10D"/>
+<g id="Group">
+<path id="Vector_4" d="M10.0763 16.34C11.2796 16.34 12.255 14.9988 12.255 13.3443C12.255 11.6899 11.2796 10.3487 10.0763 10.3487C8.87309 10.3487 7.89767 11.6899 7.89767 13.3443C7.89767 14.9988 8.87309 16.34 10.0763 16.34Z" fill="url(#paint1_linear_0_81)" stroke-width="0.544667" stroke="#D9890A"/>
+<path id="Vector_5" d="M14.1613 12.255C15.3646 12.255 16.34 10.9138 16.34 9.25933C16.34 7.60487 15.3646 6.26367 14.1613 6.26367C12.9581 6.26367 11.9827 7.60487 11.9827 9.25933C11.9827 10.9138 12.9581 12.255 14.1613 12.255Z" fill="url(#paint2_linear_0_81)" stroke-width="0.544667" stroke="#D9890A"/>
+<path id="Vector_6" d="M19.3357 12.255C20.5389 12.255 21.5143 10.9138 21.5143 9.25933C21.5143 7.60487 20.5389 6.26367 19.3357 6.26367C18.1324 6.26367 17.157 7.60487 17.157 9.25933C17.157 10.9138 18.1324 12.255 19.3357 12.255Z" fill="url(#paint3_linear_0_81)" stroke-width="0.544667" stroke="#D9890A"/>
+<path id="Vector_7" d="M23.1483 16.34C24.3516 16.34 25.327 14.9988 25.327 13.3443C25.327 11.6899 24.3516 10.3487 23.1483 10.3487C21.9451 10.3487 20.9697 11.6899 20.9697 13.3443C20.9697 14.9988 21.9451 16.34 23.1483 16.34Z" fill="url(#paint4_linear_0_81)" stroke-width="0.544667" stroke="#D9890A"/>
+<path id="Vector_8" d="M16.34 15.7953C13.3443 15.523 11.9827 18.2463 10.8933 20.425C8.987 24.2377 12.5273 25.5993 16.0677 23.693C19.608 25.5993 23.693 24.2377 21.7867 20.6973C20.425 18.2463 19.3357 15.523 16.34 15.7953Z" fill="url(#paint5_linear_0_81)" stroke-width="0.544667" stroke="#D9890A"/>
+</g>
+<path id="Vector_9" opacity="0.75" d="M5.99133 10.0763C7.08984 7.91329 8.79278 6.11574 10.8933 4.902" stroke-width="1.634" stroke-linecap="round" stroke="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_81" x1="1.36167" y1="1.36167" x2="1.36167" y2="31.3183" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE980"/>
+<stop offset="0.48" stop-color="#FFD039"/>
+<stop offset="1" stop-color="#ECA40B"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_81" x1="7.89767" y1="10.3487" x2="7.89767" y2="16.34" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDA54"/>
+<stop offset="1" stop-color="#F59C05"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_81" x1="11.9827" y1="6.26367" x2="11.9827" y2="12.255" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDA54"/>
+<stop offset="1" stop-color="#F59C05"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_81" x1="17.157" y1="6.26367" x2="17.157" y2="12.255" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDA54"/>
+<stop offset="1" stop-color="#F59C05"/>
+</linearGradient>
+<linearGradient id="paint4_linear_0_81" x1="20.9697" y1="10.3487" x2="20.9697" y2="16.34" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDA54"/>
+<stop offset="1" stop-color="#F59C05"/>
+</linearGradient>
+<linearGradient id="paint5_linear_0_81" x1="10.3591" y1="15.7764" x2="10.3591" y2="24.5562" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDA54"/>
+<stop offset="1" stop-color="#F59C05"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "liveAds": true,
+  "enableGooglePlayPurchases": false,
+  "androidRewardedUnit": "ca-app-pub-5013657897018176/7870121155",
+  "androidWinRewardedUnit": "ca-app-pub-5013657897018176/8401759148",
+  "iosRewardedUnit": "",
+  "googlePlayPublicKey": ""
+}

@@ -1,0 +1,12 @@
+Snow Trails - selected sound effects, 2026-12-01
+UI: Kenney Interface Sounds / click_003.ogg. CC0.
+Movement: Kenney Impact Sounds / footstep_snow_000.ogg. CC0.
+Food: original rounded-pop/ice-note synthesis plus Kenney snow foley. CC0 foley.
+Win/Lose: new original synthesized motifs (v4 WinA/LoseB).
+Wallet: selected ABC04-walletB, Kenney Interface Sounds / glass_004.ogg,
+four layers with pitch factors1/1.08/1.16/1.25. Both normal and ReduceMotion modes use the exact original0.9438095s audition WAV. Button click has a +3dB playback-asset gain adjustment.
+https://kenney.nl/assets/interface-sounds
+https://kenney.nl/assets/impact-sounds
+https://creativecommons.org/publicdomain/zero/1.0/
+No CubeLand sound recording is included.
+Music remains Snowy Village by Louswan, CC BY3.0; see Snowy-Village.txt.
